@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-theater-bg: #0a0a0f;
+  --color-theater-surface: #12121a;
+  --color-theater-border: #1e1e2e;
+  --color-theater-gold: #f5c842;
+  --color-theater-amber: #d4922a;
+  --color-theater-red: #c0392b;
+  --color-theater-text: #e8e0d0;
+  --color-theater-muted: #6b6570;
+
+  --font-display: var(--font-noto-serif-jp);
+  --font-body: var(--font-noto-sans-jp);
+
+  --animate-curtain-reveal: curtainReveal 0.8s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+  --animate-dramatic-pop: dramaticPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-shimmer: shimmer 1.5s infinite linear;
+  --animate-spin-slow: spin 3s linear infinite;
+
+  @keyframes curtainReveal {
+    0% { transform: scaleY(1); transform-origin: top; }
+    100% { transform: scaleY(0); transform-origin: top; }
+  }
+
+  @keyframes dramaticPop {
+    0% { opacity: 0; transform: scale(0.7) rotate(-3deg); }
+    60% { transform: scale(1.05) rotate(1deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+* {
+  scrollbar-color: #f5c842 #12121a;
+  scrollbar-width: thin;
+}
+
+html, body {
+  background-color: #0a0a0f;
+  color: #e8e0d0;
+}
+
+.film-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
